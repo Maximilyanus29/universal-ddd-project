@@ -1,0 +1,45 @@
+# .github/workflows/ci.yml
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+
+    services:
+      memcached:
+        image: memcached:latest
+        options: --health-cmd "echo stats | nc localhost 11211" --health-interval 10s --health-timeout 5s --health-retries 3
+        ports:
+          - 11211:11211
+
+    steps:
+      - uses: actions/checkout@v2
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '7.4'
+          extensions: mbstring, xml, json, memcached
+          coverage: xdebug
+
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-progress
+
+      - name: PHP CS Fixer
+        run: vendor/bin/php-cs-fixer fix --dry-run --diff
+
+      - name: PHPStan
+        run: vendor/bin/phpstan analyse src --level=7
+
+      - name: PHPMD
+        run: vendor/bin/phpmd src text cleancode,codesize,design,naming,unusedcode
+
+      - name: PHPUnit
+        run: vendor/bin/phpunit --coverage-clover=coverage.xml
+
+      - name: Upload coverage
+        uses: codecov/codecov-action@v2
+        with:
+          file: coverage.xml
