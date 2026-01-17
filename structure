@@ -1,0 +1,45 @@
+src/
+├── Authentication/
+│   ├── Domain/                    # Ядро DDD
+│   │   ├── Entities/
+│   │   │   ├── User.php           # User Aggregate Root
+│   │   │   ├── UserId.php         # Value Object
+│   │   │   ├── Email.php          # Value Object
+│   │   │   └── Credentials.php    # Value Object
+│   │   ├── ValueObjects/
+│   │   │   ├── HashedPassword.php
+│   │   │   ├── AccessToken.php
+│   │   │   └── Role.php
+│   │   ├── Repositories/
+│   │   │   └── UserRepositoryInterface.php
+│   │   ├── Services/
+│   │   │   ├── PasswordHasherInterface.php
+│   │   │   ├── TokenGeneratorInterface.php
+│   │   │   └── AuthService.php    # Domain Service
+│   │   └── Events/
+│   │       ├── UserRegistered.php
+│   │       ├── UserLoggedIn.php
+│   │       └── PasswordChanged.php
+│   ├── Application/               # Use Cases
+│   │   ├── UseCases/
+│   │   │   ├── RegisterUserCommand.php
+│   │   │   ├── LoginUserCommand.php
+│   │   │   ├── LogoutUserCommand.php
+│   │   │   └── ChangePasswordCommand.php
+│   │   ├── Services/
+│   │   │   └── CurrentUserService.php
+│   │   └── DTOs/
+│   │       ├── LoginRequest.php
+│   │       └── AuthResponse.php
+│   └── Infrastructure/            # Реализации
+│       ├── Repositories/
+│       │   └── DoctrineUserRepository.php
+│       ├── Services/
+│       │   ├── BcryptPasswordHasher.php
+│       │   └── JwtTokenGenerator.php
+│       ├── Middleware/
+│       │   ├── AuthenticationMiddleware.php
+│       │   └── AuthorizationMiddleware.php
+│       └── Controllers/
+│           ├── AuthController.php
+│           └── TokenController.php

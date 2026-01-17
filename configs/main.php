@@ -3,6 +3,6 @@
 
 return [
     'app' => [
-        'name' => 'app',
+        'name' => $_ENV['APP_NAME'],
     ]
 ];
